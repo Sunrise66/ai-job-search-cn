@@ -1,0 +1,217 @@
+%% 示例简历 - [你的姓名]（中国版）
+%% 所有能力、经历、成果的完整概览。
+%% 构建定向简历时以此为主参考。
+%%
+%% SETUP: 运行 /setup-cn 用你的真实信息填充。
+%% 编译命令: xelatex main_example_cn.tex
+%% (中国版用 xelatex + ctex，不能用 pdflatex；lualatex 对 ctex 支持有坑)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ====== 中文支持（中国版核心改动）======
+\usepackage[UTF8, scheme=plain]{ctex}  % scheme=plain 不强制中文章节格式，保持 moderncv 风格
+% 如需指定中文字体（可选，不指定则用系统默认；Windows 推荐微软雅黑）：
+% \setCJKsansfont{Microsoft YaHei}
+% \setCJKmainfont{SimSun}
+
+% ====== moderncv 配置 ======
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% 强制姓名和章节标题渲染为 moderncv blue（xelatex+MiKTeX 下同样需要）
+\renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={[你的姓名] - 简历},
+    pdfpagemode=FullScreen,
+}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+
+% 个人信息
+\name{[姓]}{[名]}
+\address{[城市]}{}{}
+\phone[mobile]{[+86 手机]}
+\email{[你的邮箱]}
+\extrainfo{\href{[Gitee 链接]}{Gitee}, \href{[博客链接]}{博客}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     求职意向 / 个人简介（中国版：最重要，需针对岗位定制）
+% ============================================================
+
+\vspace{6pt}
+\small{[写一段 3-5 行的求职意向，针对你应聘的岗位定制。重点说明你为什么适合这个岗位。示例："5 年 Java 后端开发经验，专注高并发系统设计。上一份工作主导日订单 2000 万的结算系统重构，对账延迟从 4 小时压到 15 分钟。希望继续在电商/金融领域的分布式系统方向深耕。"]}
+
+% ============================================================
+%     专业技能（原版：Core Competencies）
+% ============================================================
+
+\section{专业技能}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{[技能类别 1]}：[具体技能、框架、工具。要具体。]
+
+\item \textbf{[技能类别 2]}：[具体技能、框架、工具。]
+
+\item \textbf{[技能类别 3]}：[具体技能、框架、工具。]
+
+\item \textbf{[技能类别 4]}：[领域专长、方法、方法论。]
+
+\item \textbf{[技能类别 5]}：[工具、平台、软件。]
+
+\end{itemize}
+
+% ============================================================
+%     工作经历（原版：Professional Experience）
+% ============================================================
+
+\section{工作经历}
+\vspace{3pt}
+\begin{itemize}
+
+% --- 最近的工作 ---
+\item{\cventry{[年份--至今]}{[职位]}{[公司]}{[城市]}{}{\vspace{1pt}
+\begin{itemize}
+    \item [成果或职责 1 - 要具体，尽可能用数字]
+    \item [成果或职责 2]
+    \item [成果或职责 3]
+    \item [成果或职责 4]
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- 前一份工作 ---
+\item{\cventry{[年份--年份]}{[职位]}{[公司]}{[城市]}{}{\vspace{1pt}
+\begin{itemize}
+    \item [成果或职责 1]
+    \item [成果或职责 2]
+    \item [成果或职责 3]
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- 更早的工作 ---
+\item{\cventry{[年份--年份]}{[职位]}{[公司]}{[城市]}{}{\vspace{1pt}
+\begin{itemize}
+    \item [成果或职责 1]
+    \item [成果或职责 2]
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     项目经历（中国版新增独立章节）
+% ============================================================
+% 中国技术简历常把项目与工作经历分开，详细描述项目背景、技术栈、个人职责、成果。
+% 如项目较少或与工作经历重叠严重，可删除此节，把内容并入工作经历 bullet。
+
+\section{项目经历}
+\vspace{3pt}
+\begin{itemize}
+
+\item{\cventry{[年份--年份]}{[项目名]}{[公司/独立]}{[技术栈]}{}{\vspace{1pt}
+\begin{itemize}
+    \item \textbf{背景}：[1 句话业务/技术场景]
+    \item \textbf{个人职责}：[动词开头，强调个人贡献而非团队整体]
+    \item \textbf{成果}：[可量化：性能提升 X\% / 成本降低 Y / 支持 Z 量级用户]
+\end{itemize}}}
+
+\vspace{3pt}
+
+\item{\cventry{[年份--年份]}{[项目名]}{[公司/独立]}{[技术栈]}{}{\vspace{1pt}
+\begin{itemize}
+    \item \textbf{背景}：[1 句话业务/技术场景]
+    \item \textbf{个人职责}：[具体做了什么]
+    \item \textbf{成果}：[可量化成果]
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     教育经历（原版：Education）
+% ============================================================
+
+\section{教育经历}
+\vspace{1pt}
+\begin{itemize}
+
+% 中国版提示：学历层次、统招、985/211 建议显式标注（部分企业硬筛）
+\item{\cventry{[年份--年份]}{[学历层次] in [专业]}{[学校] [985/211/海外 QS 标注]}{[城市]}{}{\vspace{1pt}
+研究方向/论文：``[论文标题]。'' [研究焦点简述。]
+}}
+
+\vspace{3pt}
+
+\item{\cventry{[年份--年份]}{[学历层次] in [专业]}{[学校]}{[城市]}{}{\vspace{1pt}
+[关键课程或研究方向。]
+}}
+
+\end{itemize}
+
+% ============================================================
+%     证书（中国版新增章节）
+% ============================================================
+% 中国技术简历常含证书（PMP/软考/AWS/阿里云认证/HCIE 等）。
+% 如无相关证书，删除此节。
+
+\section{证书}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{[证书名]} - 取得 [日期]
+\item \textbf{[证书名]} - 取得 [日期]
+\end{itemize}
+
+% ============================================================
+%     语言能力（原版：Languages）
+% ============================================================
+
+\section{语言能力}
+\vspace{1pt}
+\begin{itemize}
+\item [语言 1]（母语），[语言 2]（流利），[语言 3]（中级）。
+\end{itemize}
+
+% ============================================================
+%     论文/著作（可选）
+% ============================================================
+
+\section{论文/著作}
+\vspace{1pt}
+\begin{itemize}
+\item [作者列表] （[年份]）. [标题]. [期刊/会议]. \href{[DOI 链接]}{DOI 链接}
+\end{itemize}
+
+% ============================================================
+%     荣誉奖项（可选）
+% ============================================================
+
+\section{荣誉奖项}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{[奖项名]} -- [赛事/组织] （[年份]）。}
+\end{itemize}
+
+% ============================================================
+%     推荐人（原版：References）
+% ============================================================
+
+\section{推荐人}
+\vspace{1pt}
+\begin{itemize}
+\item{如有需要可提供推荐人。}
+\end{itemize}
+
+\end{document}
